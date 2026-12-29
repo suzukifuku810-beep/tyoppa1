@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>ちょっと刃あたんよ～</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ちょっ刃">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#eee;font:15px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overscroll-behavior:none;position:fixed;inset:0;--k:1;--al:.55}
+/* 広告用の余白：body の高さを縮め、下端 --ad ぶんを空ける（スマホ・タブレットのみ） */
+body{height:calc(100% - var(--ad,0px))}
+#cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000}
+.port.touch #cv{top:env(safe-area-inset-top);transform:translateX(-50%)}
+#tp{position:absolute;inset:0;container-type:size;touch-action:none;display:none}
+.touch #tp{display:block}.touch.pad:not(.edit) #tp{display:none}
+#dp,.tb{position:absolute;border-radius:50%;opacity:var(--al);touch-action:none}
+#dp{--s:calc(min(46cqh,30vw,210px)*var(--k));width:var(--s);height:var(--s);left:calc(1.2vw + env(safe-area-inset-left));bottom:calc(5cqh + env(safe-area-inset-bottom));border:2px solid #ffffff66;background:radial-gradient(#ffffff22,#0006)}
+#dp::before{content:"";position:absolute;inset:12%;background:linear-gradient(#fff9,#fff9) 50%/30% 100% no-repeat,linear-gradient(#fff9,#fff9) 50%/100% 30% no-repeat;border-radius:14%;opacity:.55}
+#dp::after{content:"";position:absolute;width:38%;height:38%;left:calc(31% + var(--x,0%));top:calc(31% + var(--y,0%));border-radius:50%;background:#fff;opacity:.75}
+.tb{--s:calc(min(17.5cqh,10.4vw,82px)*var(--k));width:var(--s);height:var(--s);border:2px solid #ffffff88;background:#0008;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:#fff;pointer-events:auto;text-shadow:0 1px 3px #000}
+.tb b{font-size:calc(var(--s)*.34);pointer-events:none}.tb i{font-size:calc(var(--s)*.19);font-style:normal;opacity:.9;pointer-events:none}
+.tb.on{background:#ffffffb0;color:#000;text-shadow:none;transform:scale(.94)}
+.t-x{border-color:#6cf}.t-c{border-color:#f77}.t-z{border-color:#fd5}.t-v{border-color:#7e7}
+.t-h1,.t-h2,.t-h3{--s:calc(min(12.5cqh,7.6vw,58px)*var(--k));border-color:#f9c}
+.t-s,.t-d,.t-a,.t-f,.t-sp{--s:calc(min(11.5cqh,7vw,54px)*var(--k));border-color:#aaa}
+.t-sp{border-radius:26%}.t-sp b{font-size:calc(var(--s)*.24)}
+/* 横画面 */
+.tb{--u:calc(min(17.5cqh,10.4vw,82px)*var(--k));--r:calc(1.4vw + env(safe-area-inset-right));--b:calc(5cqh + env(safe-area-inset-bottom))}
+.t-x{right:calc(var(--r) + var(--u)*1.05);bottom:var(--b)}
+.t-c{right:var(--r);bottom:calc(var(--b) + var(--u)*.78)}
+.t-z{right:calc(var(--r) + var(--u)*2.1);bottom:calc(var(--b) + var(--u)*.78)}
+.t-v{right:calc(var(--r) + var(--u)*1.05);bottom:calc(var(--b) + var(--u)*1.56)}
+.t-h1,.t-h2,.t-h3{bottom:calc(var(--b) + var(--u)*2.85)}
+.t-h1{right:calc(var(--r) + var(--u)*1.85)}.t-h2{right:calc(var(--r) + var(--u)*.98)}.t-h3{right:calc(var(--r) + var(--u)*.1)}
+.t-s,.t-d,.t-a,.t-f,.t-sp{top:calc(1.5cqh + env(safe-area-inset-top))}
+.t-s{left:calc(1.2vw + env(safe-area-inset-left))}.t-d{left:calc(1.2vw + env(safe-area-inset-left) + var(--u)*.78)}
+.t-a{left:calc(1.2vw + env(safe-area-inset-left));top:calc(1.5cqh + var(--u)*.78 + env(safe-area-inset-top))}.t-f{left:calc(1.2vw + env(safe-area-inset-left) + var(--u)*.78);top:calc(1.5cqh + var(--u)*.78 + env(safe-area-inset-top))}
+.t-sp{right:calc(var(--r) + 46px)}
+/* 縦画面 */
+.port #dp{--s:calc(min(40vw,230px)*var(--k));bottom:calc(7cqh + env(safe-area-inset-bottom))}
+.port .tb{--u:calc(min(17.5vw,90px,(90cqh - min(75vw,50cqh))/4.4)*var(--k));--s:var(--u);--b:calc(6cqh + env(safe-area-inset-bottom));--r:3vw}
+.port .t-h1,.port .t-h2,.port .t-h3,.port .t-s,.port .t-d,.port .t-a,.port .t-f,.port .t-sp{--s:calc(var(--u)*.74)}
+.port .t-s,.port .t-d,.port .t-a,.port .t-f,.port .t-sp{top:calc(min(75vw,50cqh) + env(safe-area-inset-top) + 2.2cqh);right:auto;bottom:auto}
+.port .t-s{left:3vw}.port .t-d{left:calc(3vw + var(--u)*.85)}.port .t-a{left:calc(3vw + var(--u)*1.7)}.port .t-f{left:calc(3vw + var(--u)*2.55)}
+.port .t-sp{left:auto;right:3vw}
+.nocombo .t-h1,.nocombo .t-h2,.nocombo .t-h3,.nosub .t-f,.nosub .t-a,.nosub .t-d{display:none}
+#gear{position:absolute;right:calc(6px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));width:40px;height:40px;border:0;border-radius:50%;background:#0008;color:#fff;font-size:21px;line-height:1;opacity:.55;z-index:5;cursor:pointer}
+#gear:hover{opacity:1}.port.touch #gear{top:auto;bottom:calc(6px + env(safe-area-inset-bottom))}
+#fps{position:absolute;left:50%;top:4px;font:12px monospace;color:#9f9;text-shadow:0 0 3px #000;pointer-events:none}
+#busy{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#000b;padding:8px 18px;border-radius:20px;pointer-events:none}
+#toast{position:absolute;left:50%;bottom:12%;translate:-50%;background:#222e;padding:9px 18px;border-radius:22px;z-index:9;max-width:90vw;text-align:center}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(#24262d,#000);z-index:4;text-align:center;padding:20px;overflow:auto}
+#ov img{width:72px;height:72px;image-rendering:pixelated}
+#ov h1{font-size:clamp(22px,5vw,38px);margin:0}#msg{white-space:pre-wrap;min-height:1.6em}
+#bar{width:min(320px,70vw);height:8px;border-radius:4px;background:#444;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#fd5;transition:width .15s}
+#go{font-size:20px;padding:13px 40px;border-radius:32px;border:0;background:#fd5;color:#111;font-weight:700;cursor:pointer}#go:focus-visible,button:focus-visible{outline:3px solid #6cf;outline-offset:2px}
+#ov small{color:#aaa;max-width:640px;line-height:1.75}
+#set{position:absolute;inset:0;z-index:7;background:#14161bf5;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 40px calc(16px + env(safe-area-inset-left))}
+#set>div{max-width:720px;margin:auto}#set h2{font-size:16px;margin:20px 0 6px;color:#fd5}
+#set label{display:flex;align-items:center;gap:12px;padding:7px 0;min-height:40px}#set label span{flex:1}
+#set input[type=range]{width:min(230px,42vw);accent-color:#fd5}#set input[type=checkbox]{width:22px;height:22px;accent-color:#fd5}#set output{width:34px;text-align:right}
+#set select,.b{font:inherit;background:#2b2f38;color:#fff;border:1px solid #555;border-radius:8px;padding:8px 14px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+#padcfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.pc{display:flex;justify-content:space-between;font:inherit;font-size:14px;background:#22252d;color:#eee;border:1px solid #444;border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}.pc em{font-style:normal;color:#8cf}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:#14161b;padding:6px 0;z-index:1}.top b{font-size:19px}
+#editok{position:absolute;left:50%;top:44%;translate:-50%;z-index:8;display:none}.edit #editok{display:block}.edit #dp,.edit .tb{opacity:1}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid #444;padding:3px 8px;text-align:left}
+</style></head><body>
+<canvas id="cv" width="640" height="480"></canvas><div id="fps" hidden></div>
+<div id="tp"><div id="dp"></div></div>
+<div id="busy" hidden>読み込み中…</div><button id="gear" aria-label="設定" hidden>⚙</button>
+<button id="editok" class="b">配置を決定</button>
+<div id="ov"><img src="icon.png" alt=""><h1>ちょっと刃あたんよ～</h1><div id="msg">読み込み中…</div><div id="bar"><i></i></div><button id="go" hidden disabled>はじめる</button>
+<small>音が出ます。スマホは横向き推奨／ゲームパッドはつないでボタンを押すと使えます。<br>決定は Z、戻るは X。キーボード：矢印＝移動　X＝ジャンプ　C＝近距離　Z＝遠距離　V＝特殊技　A・F＝キャラ切替　S＝武器　D＝変身</small></div>
+<div id="set" hidden><div><div class="top"><b>設定</b><button class="b" id="close">閉じて続ける</button></div>
+<h2>音・画面</h2>
+<label><span>BGM音量</span><input type="range" min="0" max="100" data-c="bgm"><output></output></label>
+<label><span>効果音・ボイス音量</span><input type="range" min="0" max="100" data-c="se"><output></output></label>
+<label><span>拡大方法</span><select data-c="sharp"><option value="1">くっきり（推奨）</option><option value="0">なめらか</option><option value="2">ドットそのまま</option></select></label>
+<label><span>FPSを表示</span><input type="checkbox" data-c="fps"></label>
+<label><span>下の余白（スマホ）</span><input type="range" min="0" max="150" step="5" data-c="gap"><output></output></label>
+<div class="row"><button class="b" id="fs">全画面 切り替え</button><button class="b" id="reset">タイトルに戻る</button></div>
+<h2>タッチパネル</h2>
+<label><span>ボタンの大きさ</span><input type="range" min="60" max="150" data-c="size"><output></output></label>
+<label><span>ボタンの濃さ</span><input type="range" min="10" max="100" data-c="alpha"><output></output></label>
+<label><span>必殺技ボタン（同時押し）を出す</span><input type="checkbox" data-c="combo"></label>
+<label><span>A・F・Dボタンを出す</span><input type="checkbox" data-c="sub"></label>
+<label><span>押したとき振動（対応端末のみ）</span><input type="checkbox" data-c="vib"></label>
+<div class="row"><button class="b" id="posedit">ボタン配置を動かす</button><button class="b" id="posreset">配置を初期化</button></div>
+<h2>ゲームパッド（項目を選んでからパッドのボタンを押す）</h2><div id="padcfg"></div><div class="row"><button class="b" id="padreset">初期設定に戻す</button></div>
+<h2>セーブデータ</h2><div class="row"><button class="b" id="exp">ファイルに書き出す</button><label class="b" style="min-height:0">読み込む<input type="file" id="impf" accept=".json,application/json" hidden></label></div>
+<h2>操作</h2><table><tr><th>キー</th><th>動作</th></tr><tr><td>矢印</td><td>移動</td></tr><tr><td>X</td><td>ジャンプ／メニューでは戻る</td></tr><tr><td>C</td><td>普通技Ⅰ（近距離）</td></tr><tr><td>V</td><td>特殊技Ⅰ（キャラ別）</td></tr><tr><td>Z</td><td>普通技Ⅱ（遠距離）／決定・会話を進める　↓＋技で特殊技Ⅱ</td></tr><tr><td>V+C／C+Z／X+Z</td><td>必殺技１／２／３</td></tr><tr><td>S／D</td><td>武器アイテム／変身（条件あり）</td></tr><tr><td>A／F</td><td>キャラ切替（A押しっぱなしでストーリーの会話を飛ばす）</td></tr><tr><td>SPACE</td><td>ポーズ（続ける／終了）</td></tr></table>
+</div></div><div id="toast" hidden></div>
+<script id="wk" type="text/plain">let X,U,rate=44100,sf=null,q=[],T=new Map();const mem=()=>{if(!U||U.buffer!==X.memory.buffer)U=new Uint8Array(X.memory.buffer)};
+const put=b=>{const p=X.alloc(b.length);mem();U.set(b,p);return p};
+function close(c){const t=T.get(c);if(t){X.close(t.h);X.release(t.p);T.delete(c)}}
+function pull(m){const t=T.get(m.ch);if(!t||t.gen!==m.gen)return;const n=Math.round(rate*.5),s=t.rate/rate,L=new Float32Array(n),R=new Float32Array(n);let i=0;
+ if(s===1){const g=X.render(t.h,n);if(!g){postMessage({ch:m.ch,gen:m.gen,end:1});return}const o=new Float32Array(X.memory.buffer,X.outbuf(),g*2);for(;i<g;i++){L[i]=o[i*2];R[i]=o[i*2+1]}}
+ else{while(i<n){while(t.pos>=t.len-3){const k=Math.max(0,t.len-4),keep=t.buf.slice(k*2,t.len*2);t.pos-=k;const g=X.render(t.h,8192);if(!g){t.over=1;break}const o=new Float32Array(X.memory.buffer,X.outbuf(),g*2);t.buf=new Float32Array(keep.length+g*2);t.buf.set(keep);t.buf.set(o,keep.length);t.len=t.buf.length/2}if(t.over)break;
+  const b=t.buf;while(i<n&&t.pos<t.len-3){const k=t.pos|0,f=t.pos-k;for(let c=0;c<2;c++){const a=b[k*2+c],d=b[k*2+2+c],e=b[k*2+4+c],h=b[k*2+6+c],c1=.5*(e-a),c2=a-2.5*d+2*e-.5*h,c3=.5*(h-a)+1.5*(d-e);(c?R:L)[i]=((c3*f+c2)*f+c1)*f+d}i++;t.pos+=s}}if(!i){postMessage({ch:m.ch,gen:m.gen,end:1});return}}
+ postMessage({ch:m.ch,gen:m.gen,l:L,r:R},[L.buffer,R.buffer])}
+async function on(m){if(m.k==='init'){rate=m.rate;const i=await WebAssembly.instantiate(m.wasm,{wasi_snapshot_preview1:new Proxy({},{get:()=>()=>0})});X=i.instance.exports;X._initialize&&X._initialize();return}
+ if(m.k==='sf'){const p=put(m.b);X.setfont(p,m.b.length);X.release(p)}
+ else if(m.k==='open'){close(m.ch);const p=put(m.b),h=X.open(m.type,p,m.b.length);if(!h){X.release(p);postMessage({ch:m.ch,gen:m.gen,err:'decode'});return}X.setloop(h,m.loop?1:0);T.set(m.ch,{h,p,gen:m.gen,rate:X.rate(h),buf:new Float32Array(0),len:0,pos:0})}
+ else if(m.k==='pull')pull(m);else if(m.k==='close')close(m.ch)}
+let busy=false;onmessage=async e=>{q.push(e.data);if(busy)return;busy=true;while(q.length){const m=q.shift();try{await on(m)}catch(x){postMessage({ch:m.ch,gen:m.gen,err:''+x})}}busy=false};
+</script><script>'use strict';
+/* ちょっと刃あたんよ～ HTML5版 ランタイム */
+(()=>{
+const $=s=>document.querySelector(s),FILE=location.protocol==='file:';
+const B=document.body,cv=$('#cv');
+// ───────── 設定 ─────────
+const DEF={gap:0,bgm:80,se:80,size:100,alpha:55,vib:1,sharp:1,fps:0,combo:1,sub:1,pos:{},pad:null,keys:null};
+let CFG;try{CFG=Object.assign({},DEF,JSON.parse(localStorage.getItem('yaiba_cfg2')||'{}'))}catch(e){CFG=Object.assign({},DEF)}
+const saveCfg=()=>{try{localStorage.setItem('yaiba_cfg2',JSON.stringify(CFG))}catch(e){}};
+// ───────── 素材読み込み (data-NN.bin に数MBずつまとめてある。Range要求には頼らない) ─────────
+const TOC={"core":[0,0,3553166],"sf":[1,0,5969788],"404":[2,0,578],"266":[2,578,1136],"411":[2,1714,666],"412":[2,2380,308148],"112":[2,310528,960],"413":[2,311488,43618],"294":[2,355106,1672],"194":[2,356778,63074],"263":[2,419852,3090],"264":[2,422942,34],"405":[2,422976,12244],"296":[2,435220,39936],"297":[2,475156,6426],"300":[2,481582,3080],"406":[2,484662,2566],"414":[2,487228,1186],"212":[2,488414,94260],"198":[2,582674,34842],"199":[2,617516,119574],"200":[2,737090,132598],"247":[2,869688,272192],"447":[2,1141880,162],"449":[2,1142042,1930],"298":[2,1143972,50472],"299":[2,1194444,9280],"295":[2,1203724,4798],"234":[2,1208522,204],"361":[2,1208726,27974],"348":[2,1236700,40578],"214":[2,1277278,24080],"215":[2,1301358,19264],"245":[2,1320622,11042],"217":[2,1331664,12044],"201":[2,1343708,91704],"251":[2,1435412,48208],"218":[2,1483620,6846],"246":[2,1490466,4056],"219":[2,1494522,21104],"220":[2,1515626,28940],"253":[2,1544566,1230],"257":[2,1545796,17590],"240":[2,1563386,56970],"221":[2,1620356,22468],"222":[2,1642824,30932],"235":[2,1673756,17524],"224":[2,1691280,25152],"197":[2,1716432,26906],"258":[2,1743338,3346],"225":[2,1746684,94360],"211":[2,1841044,7106],"202":[2,1848150,201284],"236":[2,2049434,75402],"233":[2,2124836,2492],"210":[2,2127328,4676],"196":[2,2132004,12406],"226":[2,2144410,36884],"243":[2,2181294,70742],"242":[2,2252036,131010],"248":[2,2383046,60890],"227":[2,2443936,44202],"244":[2,2488138,24266],"228":[2,2512404,30058],"216":[2,2542462,17348],"241":[2,2559810,10520],"203":[2,2570330,118232],"252":[2,2688562,50752],"213":[2,2739314,7916],"254":[2,2747230,10828],"238":[2,2758058,24568],"249":[2,2782626,198],"208":[2,2782824,4316],"209":[2,2787140,4310],"204":[2,2791450,10724],"205":[2,2802174,28810],"229":[2,2830984,29564],"206":[2,2860548,19360],"230":[2,2879908,41024],"207":[2,2920932,21058],"223":[2,2941990,29958],"259":[2,2971948,135150],"261":[2,3107098,163652],"231":[2,3270750,41156],"250":[2,3311906,40588],"232":[2,3352494,119840],"237":[2,3472334,35018],"262":[2,3507352,16668],"256":[2,3524020,20102],"260":[2,3544122,76800],"255":[2,3620922,37520],"195":[2,3658442,19808],"239":[2,3678250,32558],"410":[2,3710808,122],"409":[2,3710930,120],"408":[2,3711050,164],"407":[2,3711214,164],"275":[2,3711378,3354],"270":[2,3714732,1526],"288":[2,3716258,23562],"271":[2,3739820,260],"277":[2,3740080,274],"273":[2,3740354,270],"276":[2,3740624,270],"274":[2,3740894,270],"283":[2,3741164,198],"280":[2,3741362,204],"279":[2,3741566,204],"285":[2,3741770,214],"281":[2,3741984,208],"284":[2,3742192,208],"278":[2,3742400,214],"282":[2,3742614,212],"286":[2,3742826,238],"293":[2,3743064,16428],"289":[2,3759492,294],"287":[2,3759786,2084],"290":[2,3761870,15786],"291":[2,3777656,16150],"116":[2,3793806,164968],"179":[2,3958774,54336],"191":[2,4013110,61176],"178":[2,4074286,140930],"120":[2,4215216,117890],"187":[2,4333106,97574],"159":[2,4430680,102990],"142":[2,4533670,304908],"117":[2,4838578,104200],"340":[2,4942778,32004],"135":[2,4974782,65170],"174":[2,5039952,38288],"189":[3,0,277982],"147":[3,277982,81238],"167":[3,359220,228752],"134":[3,587972,287592],"309":[3,875564,143560],"130":[3,1019124,343432],"153":[3,1362556,84012],"124":[3,1446568,19404],"162":[3,1465972,96752],"140":[3,1562724,139936],"158":[3,1702660,78790],"164":[3,1781450,142596],"163":[3,1924046,61120],"133":[3,1985166,393214],"304":[3,2378380,268980],"356":[3,2647360,39680],"137":[3,2687040,66194],"342":[3,2753234,32476],"144":[3,2785710,92652],"129":[3,2878362,163680],"138":[3,3042042,110870],"150":[3,3152912,58146],"114":[3,3211058,6192],"165":[3,3217250,57776],"148":[3,3275026,39432],"132":[3,3314458,121740],"151":[3,3436198,72564],"121":[3,3508762,137400],"188":[3,3646162,95934],"177":[3,3742096,142318],"166":[3,3884414,180028],"323":[3,4064442,332900],"183":[3,4397342,39726],"157":[3,4437068,77898],"113":[3,4514966,149510],"115":[3,4664476,153372],"118":[3,4817848,230790],"119":[3,5048638,136156],"122":[4,0,134156],"123":[4,134156,110402],"125":[4,244558,213370],"126":[4,457928,198714],"127":[4,656642,243620],"128":[4,900262,74],"131":[4,900336,281504],"136":[4,1181840,83762],"139":[4,1265602,257922],"141":[4,1523524,90634],"143":[4,1614158,54],"145":[4,1614212,331328],"146":[4,1945540,130732],"149":[4,2076272,101326],"152":[4,2177598,156156],"154":[4,2333754,186914],"155":[4,2520668,3290],"156":[4,2523958,192736],"160":[4,2716694,186566],"161":[4,2903260,127866],"168":[4,3031126,115584],"169":[4,3146710,122294],"170":[4,3269004,160192],"171":[4,3429196,155736],"172":[4,3584932,134560],"173":[4,3719492,43702],"175":[4,3763194,76966],"176":[4,3840160,67398],"180":[4,3907558,182868],"181":[4,4090426,55558],"182":[4,4145984,224564],"184":[4,4370548,170666],"185":[4,4541214,149010],"186":[4,4690224,5502],"190":[4,4695726,55528],"192":[4,4751254,156406],"193":[4,4907660,21058],"265":[4,4928718,8776],"267":[4,4937494,302252],"268":[5,0,224110],"269":[5,224110,259718],"272":[5,483828,266],"292":[5,484094,15692],"301":[5,499786,108802],"302":[5,608588,350380],"303":[5,958968,40984],"305":[5,999952,710],"306":[5,1000662,118478],"307":[5,1119140,77612],"308":[5,1196752,123214],"310":[5,1319966,320514],"311":[5,1640480,107360],"312":[5,1747840,6076],"313":[5,1753916,106374],"314":[5,1860290,97716],"315":[5,1958006,69724],"316":[5,2027730,283346],"317":[5,2311076,13158],"318":[5,2324234,239158],"319":[5,2563392,204792],"320":[5,2768184,175190],"321":[5,2943374,292256],"322":[5,3235630,91084],"324":[5,3326714,183414],"325":[5,3510128,85066],"326":[5,3595194,107370],"327":[5,3702564,94626],"328":[5,3797190,126706],"329":[5,3923896,195260],"330":[5,4119156,127378],"331":[5,4246534,224238],"332":[5,4470772,29242],"333":[5,4500014,17106],"334":[5,4517120,57918],"335":[5,4575038,61598],"336":[5,4636636,44872],"337":[5,4681508,36174],"338":[5,4717682,41000],"339":[5,4758682,49638],"341":[5,4808320,44058],"343":[5,4852378,47024],"344":[5,4899402,47474],"345":[5,4946876,46712],"346":[5,4993588,23710],"347":[5,5017298,55554],"349":[5,5072852,24222],"350":[5,5097074,58546],"351":[5,5155620,69136],"352":[6,0,105928],"353":[6,105928,39582],"354":[6,145510,39402],"355":[6,184912,39814],"357":[6,224726,58788],"358":[6,283514,40942],"359":[6,324456,14776],"360":[6,339232,25664],"362":[6,364896,40356],"363":[6,405252,728],"364":[6,405980,55736],"365":[6,461716,46356],"366":[6,508072,40138],"367":[6,548210,56348],"368":[6,604558,105690],"369":[6,710248,41606],"370":[6,751854,61422],"371":[6,813276,26966],"372":[6,840242,56772],"373":[6,897014,25250],"374":[6,922264,41888],"375":[6,964152,9174],"376":[6,973326,32270],"377":[6,1005596,31562],"378":[6,1037158,35272],"379":[6,1072430,34690],"380":[6,1107120,43766],"381":[6,1150886,41998],"382":[6,1192884,49066],"383":[6,1241950,33630],"384":[6,1275580,26012],"385":[6,1301592,28588],"386":[6,1330180,30082],"387":[6,1360262,27144],"388":[6,1387406,35310],"389":[6,1422716,40148],"390":[6,1462864,47334],"391":[6,1510198,53864],"392":[6,1564062,121530],"393":[6,1685592,54128],"394":[6,1739720,34462],"395":[6,1774182,30208],"396":[6,1804390,28792],"397":[6,1833182,50504],"398":[6,1883686,31630],"399":[6,1915316,494],"400":[6,1915810,24858],"401":[6,1940668,47210],"402":[6,1987878,27818],"403":[6,2015696,122392],"415":[6,2138088,9490],"416":[6,2147578,1206],"417":[6,2148784,210254],"418":[6,2359038,338958],"419":[6,2697996,397794],"420":[6,3095790,280332],"421":[6,3376122,395922],"422":[6,3772044,267970],"423":[6,4040014,305840],"424":[6,4345854,288752],"425":[6,4634606,243090],"426":[6,4877696,255382],"427":[7,0,274570],"428":[7,274570,231152],"429":[7,505722,303704],"430":[7,809426,343908],"431":[7,1153334,240084],"432":[7,1393418,328902],"433":[7,1722320,332440],"434":[7,2054760,278116],"435":[7,2332876,239252],"436":[7,2572128,282362],"437":[7,2854490,288044],"438":[7,3142534,362452],"439":[7,3504986,227008],"440":[7,3731994,328962],"441":[7,4060956,261728],"442":[7,4322684,347814],"443":[7,4670498,366762],"444":[8,0,292594],"445":[8,292594,254382],"446":[8,546976,272734],"448":[8,819710,1618],"450":[8,821328,818996],"451":[8,1640324,1440],"774":[9,0,28125],"640":[9,28125,14818],"769":[9,42943,71878],"452":[9,114821,40540],"453":[9,155361,88073],"454":[9,243434,136816],"455":[9,380250,112594],"456":[9,492844,201348],"457":[9,694192,91816],"458":[9,786008,133303],"459":[9,919311,63914],"460":[9,983225,95785],"461":[9,1079010,81844],"462":[9,1160854,96205],"463":[9,1257059,46503],"464":[9,1303562,62495],"465":[9,1366057,50061],"466":[9,1416118,170529],"467":[9,1586647,63904],"468":[9,1650551,194690],"469":[9,1845241,105894],"470":[9,1951135,192703],"471":[9,2143838,124411],"472":[9,2268249,32682],"473":[9,2300931,46036],"474":[9,2346967,24440],"475":[9,2371407,30447],"476":[9,2401854,208308],"477":[9,2610162,140089],"478":[9,2750251,21308],"479":[9,2771559,75661],"480":[9,2847220,49503],"481":[9,2896723,35068],"482":[9,2931791,142305],"483":[9,3074096,331682],"484":[9,3405778,365219],"485":[9,3770997,263556],"486":[9,4034553,186164],"487":[9,4220717,913112],"488":[9,5133829,50462],"489":[10,0,63309],"490":[10,63309,76139],"491":[10,139448,62121],"492":[10,201569,80137],"493":[10,281706,38617],"494":[10,320323,113112],"495":[10,433435,85719],"496":[10,519154,89714],"497":[10,608868,124395],"498":[10,733263,50476],"499":[10,783739,68369],"500":[10,852108,41961],"501":[10,894069,301864],"502":[10,1195933,13746],"503":[10,1209679,23070],"504":[10,1232749,67370],"505":[10,1300119,62378],"506":[10,1362497,154614],"507":[10,1517111,88288],"508":[10,1605399,22187],"509":[10,1627586,15874],"510":[10,1643460,55517],"511":[10,1698977,92878],"512":[10,1791855,83374],"513":[10,1875229,93305],"514":[10,1968534,83982],"515":[10,2052516,196035],"516":[10,2248551,162734],"517":[10,2411285,72069],"518":[10,2483354,64618],"519":[10,2547972,97109],"520":[10,2645081,71065],"521":[10,2716146,57042],"522":[10,2773188,27432],"523":[10,2800620,152412],"524":[10,2953032,55377],"525":[10,3008409,50261],"526":[10,3058670,117845],"527":[10,3176515,112118],"528":[10,3288633,155413],"529":[10,3444046,42483],"530":[10,3486529,144118],"531":[10,3630647,158723],"532":[10,3789370,39239],"533":[10,3828609,51768],"534":[10,3880377,69924],"535":[10,3950301,169536],"536":[10,4119837,52065],"537":[10,4171902,56364],"538":[10,4228266,90153],"539":[10,4318419,63906],"540":[10,4382325,47232],"541":[10,4429557,165540],"542":[10,4595097,33197],"543":[10,4628294,41231],"544":[10,4669525,41848],"545":[10,4711373,154278],"546":[10,4865651,32691],"547":[10,4898342,65454],"548":[10,4963796,73523],"549":[10,5037319,115497],"550":[10,5152816,59154],"551":[11,0,57907],"552":[11,57907,82638],"553":[11,140545,44582],"554":[11,185127,36372],"555":[11,221499,62188],"556":[11,283687,80080],"557":[11,363767,178842],"558":[11,542609,44159],"559":[11,586768,58610],"560":[11,645378,114671],"561":[11,760049,174436],"562":[11,934485,100153],"563":[11,1034638,81350],"564":[11,1115988,126887],"565":[11,1242875,118346],"566":[11,1361221,32682],"567":[11,1393903,133745],"568":[11,1527648,88824],"569":[11,1616472,259347],"570":[11,1875819,155328],"571":[11,2031147,62373],"572":[11,2093520,65246],"573":[11,2158766,49917],"574":[11,2208683,147855],"575":[11,2356538,183930],"576":[11,2540468,48772],"577":[11,2589240,133814],"578":[11,2723054,232883],"579":[11,2955937,88750],"580":[11,3044687,62673],"581":[11,3107360,111310],"582":[11,3218670,33756],"583":[11,3252426,89153],"584":[11,3341579,45133],"585":[11,3386712,36533],"586":[11,3423245,30864],"587":[11,3454109,56368],"588":[11,3510477,150361],"589":[11,3660838,55589],"590":[11,3716427,27305],"591":[11,3743732,61194],"592":[11,3804926,90652],"593":[11,3895578,68410],"594":[11,3963988,206893],"595":[11,4170881,67401],"596":[11,4238282,164692],"597":[11,4402974,128108],"598":[11,4531082,155120],"599":[11,4686202,74790],"600":[11,4760992,33809],"601":[11,4794801,91290],"602":[11,4886091,100494],"603":[11,4986585,86939],"604":[11,5073524,43972],"605":[12,0,224515],"606":[12,224515,48165],"607":[12,272680,64927],"608":[12,337607,84140],"609":[12,421747,32711],"610":[12,454458,41988],"611":[12,496446,654542],"612":[12,1150988,21058],"613":[12,1172046,64072],"614":[12,1236118,197956],"615":[12,1434074,104402],"616":[12,1538476,69458],"617":[12,1607934,12148],"618":[12,1620082,22138],"619":[12,1642220,11848],"620":[12,1654068,79348],"621":[12,1733416,12769],"622":[12,1746185,92703],"623":[12,1838888,152062],"624":[12,1990950,157739],"625":[12,2148689,20013],"626":[12,2168702,22281],"627":[12,2190983,16864],"628":[12,2207847,16039],"629":[12,2223886,14348],"630":[12,2238234,37925],"631":[12,2276159,37591],"632":[12,2313750,40745],"633":[12,2354495,26719],"634":[12,2381214,13614],"635":[12,2394828,16845],"636":[12,2411673,16023],"637":[12,2427696,22015],"638":[12,2449711,16429],"639":[12,2466140,24882],"641":[12,2491022,19015],"642":[12,2510037,84017],"643":[12,2594054,15295],"644":[12,2609349,14650],"645":[12,2623999,30947],"646":[12,2654946,48863],"647":[12,2703809,33563],"648":[12,2737372,38270],"649":[12,2775642,22126],"650":[12,2797768,128119],"651":[12,2925887,27986],"652":[12,2953873,116658],"653":[12,3070531,134158],"654":[12,3204689,34139],"655":[12,3238828,181237],"656":[12,3420065,12119],"657":[12,3432184,33330],"658":[12,3465514,29055],"659":[12,3494569,167534],"660":[12,3662103,402104],"661":[12,4064207,14842],"662":[12,4079049,9319],"663":[12,4088368,68200],"664":[12,4156568,98077],"665":[12,4254645,17050],"666":[12,4271695,14816],"667":[12,4286511,48058],"668":[12,4334569,14202],"669":[12,4348771,45550],"670":[12,4394321,53592],"671":[12,4447913,40127],"672":[12,4488040,81021],"673":[12,4569061,127561],"674":[12,4696622,61074],"675":[12,4757696,71392],"676":[12,4829088,66903],"677":[12,4895991,284990],"678":[12,5180981,26931],"679":[13,0,136386],"680":[13,136386,45293],"681":[13,181679,221344],"682":[13,403023,99722],"683":[13,502745,151134],"684":[13,653879,110102],"685":[13,763981,103074],"686":[13,867055,51009],"687":[13,918064,132379],"688":[13,1050443,43582],"689":[13,1094025,84793],"690":[13,1178818,100164],"691":[13,1278982,277852],"692":[13,1556834,47216],"693":[13,1604050,46243],"694":[13,1650293,108740],"695":[13,1759033,130595],"696":[13,1889628,105201],"697":[13,1994829,34188],"698":[13,2029017,22477],"699":[13,2051494,23156],"700":[13,2074650,102415],"701":[13,2177065,80674],"702":[13,2257739,171877],"703":[13,2429616,76563],"704":[13,2506179,49644],"705":[13,2555823,13981],"706":[13,2569804,120121],"707":[13,2689925,85902],"708":[13,2775827,40990],"709":[13,2816817,158807],"710":[13,2975624,98001],"711":[13,3073625,27780],"712":[13,3101405,209817],"713":[13,3311222,31371],"714":[13,3342593,13706],"715":[13,3356299,86413],"716":[13,3442712,73018],"717":[13,3515730,49589],"718":[13,3565319,145119],"719":[13,3710438,165854],"720":[13,3876292,177375],"721":[13,4053667,98022],"722":[13,4151689,71021],"723":[13,4222710,93225],"724":[13,4315935,165248],"725":[13,4481183,29542],"726":[13,4510725,72734],"727":[13,4583459,120910],"728":[13,4704369,30662],"729":[13,4735031,93649],"730":[13,4828680,63060],"731":[13,4891740,69267],"732":[13,4961007,54086],"733":[13,5015093,46519],"734":[13,5061612,52646],"735":[14,0,134604],"736":[14,134604,13199],"737":[14,147803,141400],"738":[14,289203,57156],"739":[14,346359,335063],"740":[14,681422,33226],"741":[14,714648,35935],"742":[14,750583,169383],"743":[14,919966,113712],"744":[14,1033678,132969],"745":[14,1166647,164137],"746":[14,1330784,142155],"747":[14,1472939,70837],"748":[14,1543776,111101],"749":[14,1654877,187517],"750":[14,1842394,123896],"751":[14,1966290,45723],"752":[14,2012013,30211],"753":[14,2042224,85363],"754":[14,2127587,69704],"755":[14,2197291,128702],"756":[14,2325993,24284],"757":[14,2350277,53817],"758":[14,2404094,58558],"759":[14,2462652,112961],"760":[14,2575613,116174],"761":[14,2691787,20571],"762":[14,2712358,22011],"763":[14,2734369,12973],"764":[14,2747342,17067],"765":[14,2764409,26720],"766":[14,2791129,26511],"767":[14,2817640,34522],"768":[14,2852162,60480],"770":[14,2912642,39209],"771":[14,2951851,49946],"772":[14,3001797,41875],"773":[14,3043672,11739],"775":[14,3055411,25805],"776":[14,3081216,11542],"777":[14,3092758,14505],"778":[14,3107263,12322],"779":[14,3119585,47992],"780":[14,3167577,48491],"781":[14,3216068,30130],"782":[14,3246198,36797],"783":[14,3282995,43452],"784":[14,3326447,111015],"785":[14,3437462,110516],"786":[14,3547978,35831],"787":[14,3583809,57499],"19":[15,0,55722],"22":[15,55722,108731],"50":[15,164453,61768],"61":[15,226221,15991],"53":[15,242212,17751],"21":[15,259963,82728],"23":[15,342691,33919],"30":[15,376610,24193],"18":[15,400803,66863],"20":[15,467666,66119],"24":[15,533785,48513],"26":[15,582298,67545],"28":[15,649843,49437],"29":[15,699280,55669],"31":[15,754949,13640],"32":[15,768589,53325],"33":[15,821914,54718],"35":[15,876632,14307],"37":[15,890939,4265],"39":[15,895204,93398],"40":[15,988602,16890],"47":[15,1005492,35037],"48":[15,1040529,6353],"49":[15,1046882,7660],"51":[15,1054542,101218],"52":[15,1155760,70106],"54":[15,1225866,5041],"55":[15,1230907,68271],"56":[15,1299178,31606],"59":[15,1330784,46389],"60":[15,1377173,9502],"62":[15,1386675,13636],"64":[15,1400311,15321],"78":[15,1415632,30644],"80":[15,1446276,100297],"85":[15,1546573,20714],"90":[15,1567287,21269],"98":[15,1588556,62372],"100":[15,1650928,48955],"105":[15,1699883,57164],"106":[15,1757047,56342],"94":[16,0,1864552],"82":[16,1864552,1894152],"66":[17,0,1702012],"88":[17,1702012,1171159],"57":[17,2873171,586094],"25":[17,3459265,1162117],"70":[18,0,1556286],"109":[18,1556286,1456120],"67":[18,3012406,1573463],"46":[19,0,1268153],"42":[19,1268153,1734046],"3":[19,3002199,1848651],"7":[20,0,2724556],"1":[20,2724556,472319],"2":[20,3196875,682649],"4":[20,3879524,404881],"5":[21,0,1866078],"6":[22,0,3449590],"8":[23,0,2882427],"9":[23,2882427,889455],"10":[23,3771882,768126],"11":[24,0,2106218],"12":[24,2106218,758736],"13":[25,0,3797488],"14":[25,3797488,618140],"15":[26,0,2303175],"16":[26,2303175,2027402],"17":[26,4330577,287106],"27":[27,0,1530135],"34":[27,1530135,223999],"36":[27,1754134,2744500],"38":[28,0,2500743],"41":[28,2500743,1870579],"43":[29,0,1289933],"44":[29,1289933,797980],"45":[29,2087913,2900394],"58":[30,0,550774],"63":[30,550774,2232310],"65":[30,2783084,1806496],"68":[30,4589580,583085],"69":[31,0,1539719],"71":[31,1539719,145486],"72":[31,1685205,87704],"73":[31,1772909,223126],"74":[31,1996035,1271840],"75":[31,3267875,1506989],"76":[31,4774864,316144],"77":[32,0,4832285],"79":[33,0,412647],"81":[33,412647,217141],"83":[33,629788,1420257],"84":[34,0,3725805],"86":[34,3725805,244140],"87":[35,0,2821019],"89":[36,0,3672506],"91":[37,0,3097722],"92":[37,3097722,1369161],"93":[37,4466883,215857],"95":[38,0,2639852],"96":[38,2639852,1245179],"97":[38,3885031,431922],"99":[38,4316953,732284],"101":[39,0,2110653],"102":[39,2110653,842730],"103":[39,2953383,293984],"104":[39,3247367,871787],"107":[40,0,2549274],"108":[40,2549274,73846],"110":[40,2623120,922711],"111":[40,3545831,1323589]},PK=[3553166,5969788,5078240,5184794,5239746,5224756,5133078,5037260,1641764,5184291,5211970,5117496,5207912,5114258,3641308,1813389,3758704,4621382,4585869,4850850,4284405,1866078,3449590,4540008,2864954,4415628,4617683,4498634,4371322,4988307,5172665,5091008,4832285,2050045,3969945,2821019,3672506,4682740,5049237,4119154,4869420],VER='1474395b8d',DC='yaibadata-'+VER;
+const memo=new Map();let memoBytes=0;const MEMO_MAX=96<<20;
+const CC=(async()=>{try{for(const k of await caches.keys())if(k.startsWith('yaibadata-')&&k!==DC)await caches.delete(k);return await caches.open(DC)}catch(e){return null}})();
+const packs=new Map();const PACK_MAX=6;
+const packURL=k=>'data-'+String(k).padStart(2,'0')+'.bin?v='+VER;
+const trim=q=>{for(const[i,v]of packs){if(packs.size<=PACK_MAX)break;if(v!==q&&v.end)packs.delete(i)}};
+// 1つのパックを受信しながら、必要な範囲が届いた素材から順に渡す
+function pack(k){let q=packs.get(k);if(q){packs.delete(k);packs.set(k,q);return q}
+ q={u:null,n:0,W:[],end:false};packs.set(k,q);const size=PK[k];
+ const tick=()=>{q.W=q.W.filter(w=>{w.pg&&w.pg(Math.max(0,Math.min(w.l,q.n-w.o)),w.l);if(q.n<w.o+w.l)return true;w.ok(q.u.slice(w.o,w.o+w.l));return false})};
+ (async()=>{const c=await CC,url=packURL(k);
+  if(c)try{const h=await c.match(url);if(h){const b=new Uint8Array(await h.arrayBuffer());if(b.length===size){q.u=b;q.n=size;q.end=true;tick();trim(q);return}c.delete(url)}}catch(e){}
+  for(let t=0;;t++){try{const r=await fetch(url,c?{cache:'no-store'}:{});if(!r.ok)throw Error('HTTP '+r.status);const u=q.u||(q.u=new Uint8Array(size));let n=0;
+    if(r.body){const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;if(n+value.length>size)throw Error('サイズ不一致');u.set(value,n);n+=value.length;if(n>q.n){q.n=n;tick()}}}
+    else{const b=new Uint8Array(await r.arrayBuffer());if(b.length!==size)throw Error('サイズ不一致');u.set(b);n=q.n=size;tick()}
+    if(n!==size)throw Error('受信が途中で切れました');q.end=true;if(c)c.put(url,new Response(u)).catch(()=>{});break}
+   catch(e){if(t>=4){packs.delete(k);for(const w of q.W)w.ng(Error('data-'+String(k).padStart(2,'0')+'.bin を読めません ('+e.message+')'));q.W=[];return}await new Promise(r=>setTimeout(r,500<<t))}}
+  trim(q)})();
+ return q}
+function asset(id,prog){id=''+id;let m=memo.get(id);if(m){memo.delete(id);memo.set(id,m);return m.p}
+ const[k,o,l]=TOC[id];m={n:0};m.p=new Promise((ok,ng)=>{const q=pack(k);if(q.u&&q.n>=o+l)ok(q.u.slice(o,o+l));else q.W.push({o,l,ok,ng,pg:prog})});
+ memo.set(id,m);m.p.then(u=>{m.n=u.length;memoBytes+=m.n;for(const[k,v]of memo){if(memoBytes<=MEMO_MAX)break;if(v!==m&&v.n){memo.delete(k);memoBytes-=v.n}}},()=>memo.delete(id));return m.p}
+async function inflate(u){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'));return new Uint8Array(await new Response(s).arrayBuffer())}
+// ───────── 状態 ─────────
+let E,M,U8,DV,MAN,CORE=new Map(),VF=new Map(),running=false,ended=false,AP=0,SUS=false,noYield=false;
+const mem=()=>{if(U8.buffer!==M.buffer){U8=new Uint8Array(M.buffer);DV=new DataView(M.buffer)}};
+const td=new TextDecoder('shift_jis'),te=new Map();
+for(let a=0;a<256;a++)te.set(td.decode(Uint8Array.of(a)),[a]);
+for(let a=0x81;a<0xfd;a++)if(a<0xa0||a>=0xe0)for(let b=0x40;b<0xfd;b++){const c=td.decode(Uint8Array.of(a,b));if(c.length===1&&c!=='\ufffd'&&!te.has(c))te.set(c,[a,b])}
+const str=(p,n)=>{mem();let e=p;if(n===undefined)while(U8[e])e++;else e=p+n;return td.decode(U8.slice(p,e))};
+const nameMemo=new Map();
+const norm=s=>{let r=nameMemo.get(s);if(r===undefined){r=s.replace(/^C:\\game\\/i,'').replace(/\//g,'\\').replace(/\\+/g,'\\').replace(/^(\.\\)+/,'').replace(/\\$/,'').normalize('NFC').toLowerCase();nameMemo.set(s,r)}return r};
+// ───────── セーブデータ (IndexedDB) ─────────
+let db=null;const dbReq=r=>new Promise((o,n)=>{r.onsuccess=()=>o(r.result);r.onerror=()=>n(r.error)});
+async function dbOpen(){try{const r=indexedDB.open('yaiba',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');db=await dbReq(r);const st=db.transaction('f').objectStore('f');const[k,v]=await Promise.all([dbReq(st.getAllKeys()),dbReq(st.getAll())]);k.forEach((x,i)=>VF.set(x,new Uint8Array(v[i])));navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){console.warn('保存領域が使えません',e);db=null}}
+const dirty=new Set();let dirtyT=0;
+function flushSave(){dirtyT=0;if(!db)return;try{const st=db.transaction('f','readwrite').objectStore('f');for(const n of dirty){const b=VF.get(n);b?st.put(b.slice(),n):st.delete(n)}dirty.clear()}catch(e){console.warn(e)}}
+function markSave(n){if(!n.startsWith('user_data'))return;dirty.add(n);if(!dirtyT)dirtyT=setTimeout(flushSave,300)}
+const getf=n=>VF.has(n)?VF.get(n):CORE.get(n);
+// ───────── 描画 (WebGL2) ─────────
+let gl;const TEX=new Map();let tid=1,curRT=null,bb,quadVBO,blit,pend=0,GQ=[];const P=new Map();
+const FMT=24;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(o)+s);return o}
+function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));['p','t','c'].forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);return p}
+const VS=`#version 300 es
+in vec3 p;in vec2 t;in vec4 c;uniform vec2 s;out vec2 u;out vec4 d;void main(){gl_Position=vec4((p.x+.5)*s.x-1.,(p.y+.5)*s.y-1.,0.,1.);u=t;d=c.zyxw;}`;
+function getP(ops,args,ta){const k=ops+'/'+args+'/'+(ta&&1);let q=P.get(k);if(q)return q;
+ const A=a=>{let r=['d','r','t','tf','vec4(0)','vec4(0)'][a&15]||'d';if(a&16)r=`(vec4(1)-${r})`;if(a&32)r=`${r}.aaaa`;return r};
+ const op=(o,a,b,w)=>{a+=w;b+=w;return{1:'r'+w,2:a,3:b,4:`${a}*${b}`,5:`${a}*${b}*2.`,6:`${a}*${b}*4.`,7:`${a}+${b}`,8:`${a}+${b}-.5`,9:`(${a}+${b}-.5)*2.`,10:`${a}-${b}`,11:`${a}+${b}-${a}*${b}`,12:`mix(${b},${a},d.a)`,13:`mix(${b},${a},t.a)`,14:`mix(${b},${a},tf.a)`}[o]||`${a}*${b}`};
+ const co=ops&255,ao=ops>>8&255;
+ const fs=`#version 300 es
+precision mediump float;uniform sampler2D x;uniform vec4 tf;in highp vec2 u;in vec4 d;out vec4 o;void main(){vec4 t=${ta?'texture(x,u)':'vec4(1)'};vec4 r=d;o=clamp(vec4(${op(co,A(args&255),A(args>>8&255),'.rgb')},${op(ao,A(args>>16&255),A(args>>>24),'.a')}),0.,1.);}`;
+ q={p:prog(VS,fs)};q.s=gl.getUniformLocation(q.p,'s');q.tf=gl.getUniformLocation(q.p,'tf');P.set(k,q);return q}
+const BF=[0,0,1,0x300,0x301,0x302,0x303,0x304,0x305,0x306,0x307,0x308],BO=[0x8006,0x8006,0x800A,0x800B,0x8007,0x8008];
+let st={};
+function mkTex(w,h){const t=gl.createTexture();gl.bindTexture(3553,t);st.tex=null;gl.texParameteri(3553,10240,9728);gl.texParameteri(3553,10241,9728);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);if(w)gl.texImage2D(3553,0,6408,w,h,0,6408,5121,null);return t}
+function mkFB(o){o.fb=gl.createFramebuffer();gl.bindFramebuffer(36160,o.fb);gl.framebufferTexture2D(36160,36064,3553,o.t,0);gl.clearColor(0,0,0,0);gl.clear(16384);gl.bindFramebuffer(36160,(curRT||bb||{fb:null}).fb)}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(running){running=false;flushSave();for(const c of CH.values())bgmStop(c);show('端末の都合で画面表示が途切れました。\nセーブした所から再開できます。','再起動する',()=>location.reload())}});
+function initGL(){gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,desynchronized:true,powerPreference:'high-performance',preserveDrawingBuffer:false});if(!gl)throw Error('WebGL2に対応したブラウザが必要です');
+ gl.pixelStorei(37441,0);gl.pixelStorei(37443,0);gl.disable(2929);gl.disable(2884);gl.disable(3024);
+ bb={w:640,h:480};bb.t=mkTex(640,480);mkFB(bb);curRT=bb;gl.bindFramebuffer(36160,bb.fb);gl.viewport(0,0,640,480);
+ quadVBO=gl.createBuffer();gl.bindBuffer(34962,quadVBO);gl.bufferData(34962,6144*FMT,35040);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(0,3,5126,false,FMT,0);gl.vertexAttribPointer(1,2,5126,false,FMT,12);gl.vertexAttribPointer(2,4,5121,true,FMT,20);
+ blit={p:prog(`#version 300 es
+in vec3 p;out highp vec2 u;void main(){vec2 q=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));u=vec2(q.x,1.-q.y);gl_Position=vec4(q*2.-1.+p.xy*0.,0.,1.);}`,`#version 300 es
+precision highp float;uniform sampler2D x;uniform vec2 k;in vec2 u;out vec4 o;void main(){vec2 s=vec2(640.,480.),q=u*s;if(k.x>0.){vec2 f=floor(q),r=q-f-.5,w=.5-.5/k;q=f+.5+(r-clamp(r,-w,w))*k;}o=vec4(texture(x,q/s).rgb,1.);}`)};blit.k=gl.getUniformLocation(blit.p,'k')}
+const G={
+ draw(b,n,id,ops,args,tf,bl,sm){const T=TEX.get(id),q=getP(ops,args,!!T);if(st.p!==q){gl.useProgram(q.p);st.p=q}gl.uniform2f(q.s,2/curRT.w,2/curRT.h);gl.uniform4f(q.tf,(tf>>16&255)/255,(tf>>8&255)/255,(tf&255)/255,(tf>>>24)/255);
+  if(T){if(st.tex!==T.t){gl.bindTexture(3553,T.t);st.tex=T.t}if(T.sm!==sm){T.sm=sm;const w=[0,10497,33648,33071,33071,33648],f=v=>v>=2?9729:9728;gl.texParameteri(3553,10240,f(sm&3));gl.texParameteri(3553,10241,f(sm>>2&3));gl.texParameteri(3553,10242,w[sm>>4&7]||33071);gl.texParameteri(3553,10243,w[sm>>8&7]||33071)}}
+  if(st.bl!==bl){st.bl=bl;if(bl&0x10000){gl.enable(3042);gl.blendFunc(BF[bl&255],BF[bl>>8&255]);gl.blendEquation(BO[bl>>20&15])}else gl.disable(3042)}
+  gl.bufferData(34962,b,35040);gl.drawArrays(4,0,n)},
+ setrt(id,w,h){curRT=id?TEX.get(id):bb;if(!curRT.fb)mkFB(curRT);gl.bindFramebuffer(36160,curRT.fb);gl.viewport(0,0,curRT.w,curRT.h);st.tex=null},
+ clear(c,x,y,w,h){gl.enable(3089);gl.scissor(x,y,w,h);gl.clearColor((c>>16&255)/255,(c>>8&255)/255,(c&255)/255,(c>>>24)/255);gl.clear(16384);gl.disable(3089)},
+ texup(id,b,x,y,w,h){const T=TEX.get(id);if(!T)return;gl.bindTexture(3553,T.t);st.tex=T.t;gl.texSubImage2D(3553,0,x,y,w,h,6408,5121,b)},
+ texdel(id){const T=TEX.get(id);if(!T)return;TEX.delete(id);if(T.fb)gl.deleteFramebuffer(T.fb);gl.deleteTexture(T.t);st.tex=null},
+ present(){const[w,h]=[cv.width,cv.height];gl.bindFramebuffer(36160,null);gl.viewport(0,0,w,h);gl.useProgram(blit.p);st.p=null;gl.bindTexture(3553,bb.t);const l=CFG.sharp<2;gl.texParameteri(3553,10240,l?9729:9728);gl.texParameteri(3553,10241,9729);bb.sm=-1;gl.uniform2f(blit.k,CFG.sharp===1?Math.max(1,w/640):0,CFG.sharp===1?Math.max(1,h/480):0);gl.disable(3042);st.bl=-1;gl.drawArrays(4,0,3);gl.bindFramebuffer(36160,curRT.fb);gl.viewport(0,0,curRT.w,curRT.h);st.tex=null}};
+// 画像がまだ届いていない間の描画命令は順番を保って貯める
+const Q=(f,...a)=>{if(pend||GQ.length)GQ.push([f,a]);else G[f](...a)};
+function drain(){if(pend||!GQ.length)return;const q=GQ;GQ=[];for(const[f,a]of q)G[f](...a)}
+async function loadImg(id,T){pend++;try{const u=await asset(id),b=new Blob([u],{type:'image/webp'});let im;try{im=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})}catch(e){im=new Image();const url=URL.createObjectURL(b);im.src=url;await im.decode();URL.revokeObjectURL(url)}
+ if(TEX.has(T.id)){gl.bindTexture(3553,T.t);st.tex=null;if(T.w===im.width&&T.h===im.height)gl.texImage2D(3553,0,6408,6408,5121,im);else gl.texSubImage2D(3553,0,0,0,6408,5121,im)}im.close&&im.close()}catch(e){console.error('画像',T.name,e);toast('画像を読み込めませんでした。通信環境を確認してください')}pend--;drain()}
+// ───────── 文字 ─────────
+const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true}),TXT=new Map();
+const isW=c=>{const e=te.get(c);return!e||e.length>1};
+function textImg(s,h,wt){const k=h+'|'+wt+'|'+s;let r=TXT.get(k);if(r){TXT.delete(k);TXT.set(k,r);return r}
+ let w=0;for(const c of s)w+=isW(c)?h:h/2;w=Math.ceil(w);const W=w+4,H=h+4;if(tc.width<W||tc.height<H){tc.width=Math.max(tc.width,W);tc.height=Math.max(tc.height,H)}tx.clearRect(0,0,W,H);tx.font=`${wt>=600?'bold ':''}${h}px "MS Gothic","ＭＳ ゴシック","Osaka-Mono","BIZ UDGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",monospace`;tx.fillStyle='#fff';tx.textBaseline='alphabetic';let x=2;for(const c of s){const cw=isW(c)?h:h/2,m=tx.measureText(c).width;if(c!==' '&&c!=='　'){if(m>cw+.5){tx.save();tx.translate(x,0);tx.scale(cw/m,1);tx.fillText(c,0,2+Math.round(h*.86));tx.restore()}else tx.fillText(c,x+(cw-m)/2,2+Math.round(h*.86))}x+=cw}
+ const d=tx.getImageData(0,0,W,H),id=tid++,T={id,w:W,h:H,t:mkTex(W,H)};TEX.set(id,T);const p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=255;gl.bindTexture(3553,T.t);gl.texSubImage2D(3553,0,0,0,W,H,6408,5121,new Uint8Array(p.buffer));st.tex=null;r={id,w:W,h:H,a:w};TXT.set(k,r);if(TXT.size>1500){const[o,v]=TXT.entries().next().value;TXT.delete(o);Q('texdel',v.id)}return r}
+// ───────── 音 ─────────
+let AC=null,gSE,gBGM;const SE=new Map();let sid=1,srcs=[],srcIx=new Map(),pcm=new Map(),pcmBytes=0;const PCM_MAX=64<<20;
+function initAudio(){if(AC)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C({latencyHint:'interactive'})}catch(e){AC=new C()}gSE=AC.createGain();gBGM=AC.createGain();const lim=AC.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.12;gSE.connect(lim);gBGM.connect(lim);lim.connect(AC.destination);setVol();AC.resume&&AC.resume()}
+function setVol(){if(!AC)return;gSE.gain.value=(CFG.se/100)**1.5;gBGM.gain.value=(CFG.bgm/100)**1.5}
+function decodeSE(i){let e=pcm.get(i);if(e){pcm.delete(i);pcm.set(i,e);return e}e={buf:null,n:0};pcm.set(i,e);e.p=asset(i).then(u=>AC.decodeAudioData(u.slice().buffer)).then(b=>{e.buf=b;e.n=b.length*b.numberOfChannels*4;pcmBytes+=e.n;for(const[k,v]of pcm){if(pcmBytes<=PCM_MAX)break;if(v!==e&&v.buf){pcm.delete(k);pcmBytes-=v.n}}return b}).catch(x=>{pcm.delete(i);console.warn('音',i,x)});return e}
+const now=()=>AC?AC.currentTime:performance.now()/1000;
+function sPlay(s){if(!AC||AC.state!=='running')return;const go=b=>{if(!b||s.dead||!s.on)return;const n=AC.createBufferSource();n.buffer=b;n.loop=s.loop;n.playbackRate.value=s.rate;s.g=s.g||AC.createGain();s.g.gain.value=s.vol;if(AC.createStereoPanner){s.p=s.p||AC.createStereoPanner();s.p.pan.value=s.pan;n.connect(s.g);s.g.connect(s.p);s.p.connect(gSE)}else{n.connect(s.g);s.g.connect(gSE)}n.start(0,s.off%b.duration||0);s.node=n;n.onended=()=>{n.disconnect();if(s.node===n){s.node=null;if(!s.loop)s.on=false;s.g.disconnect();s.p&&s.p.disconnect()}}};
+ const e=decodeSE(s.i);if(e.buf)go(e.buf);else{const t=now(),tk=s.tk;e.p.then(b=>{if(s.tk===tk&&(s.loop||now()-t<.35))go(b)})}}
+const sStop=s=>{s.on=false;s.tk++;const n=s.node;s.node=null;if(n){try{n.stop()}catch(e){}}};
+function sndcmd(id,c,a){const s=SE.get(id);if(!s)return 0;switch(c){
+ case 100:{const k=sid++;SE.set(k,{...s,on:false,node:null,g:null,p:null,tk:0,off:0});return k}
+ case 2:sStop(s);s.dead=true;SE.delete(id);return 0;
+ case 4:return 0;case 8:return s.db|0;
+ case 9:if(s.on&&!s.loop&&now()>s.end)s.on=false;return s.on?(s.loop?5:1):0;
+ case 12:{const was=s.on&&(s.loop||now()<=s.end);s.loop=!!a;if(was&&s.node){s.node.loop=s.loop;return 0}s.on=true;s.tk++;s.end=now()+(s.dur-s.off)/s.rate;sPlay(s);s.off=0;return 0}
+ case 13:{const o=a/(s.al||1)/s.r;s.off=o;if(s.on){sStop(s);s.on=true;s.tk++;s.end=now()+(s.dur-o)/s.rate;sPlay(s);s.off=0}return 0}
+ case 15:s.db=a;s.vol=a<=-10000?0:Math.pow(10,a/2000);if(s.g)s.g.gain.value=s.vol;return 0;
+ case 16:s.pan=Math.max(-1,Math.min(1,a/2500));if(s.p)s.p.pan.value=s.pan;return 0;
+ case 17:s.rate=a?a/s.r:1;if(s.node)s.node.playbackRate.value=s.rate;return 0;
+ case 18:sStop(s);return 0}return 0}
+// BGM: ワーカーで少しずつデコードして継ぎ目なく再生 (曲全体を展開しないので省メモリ)
+let bw=null;const CH=new Map(),midiList=new Map();let sfSent=null;
+function bgmInit(){bw=new Worker(URL.createObjectURL(new Blob([$('#wk').textContent],{type:'text/javascript'})));bw.postMessage({k:'init',wasm:AUDIOW,rate:AC?AC.sampleRate:44100});bw.onmessage=e=>{const m=e.data,c=CH.get(m.ch);if(m.err){console.warn('BGM',m.err);return}if(!c||c.gen!==m.gen)return;c.want=false;if(m.end){c.done=true;return}c.q.push([m.l,m.r]);bgmFeed(c)};setInterval(()=>{for(const c of CH.values())bgmFeed(c)},150)}
+function chan(i){let c=CH.get(i);if(!c){c={ch:i,gen:0,q:[],nodes:new Set(),vol:1,t:0,play:false,loop:true};CH.set(i,c)}return c}
+function bgmFeed(c){if(!AC||!c.play||!c.ready)return;if(AC.state==='running'){while(c.q.length){const[l,r]=c.q.shift(),b=AC.createBuffer(2,l.length,AC.sampleRate);b.copyToChannel(l,0);b.copyToChannel(r,1);const n=AC.createBufferSource();n.buffer=b;if(!c.g){c.g=AC.createGain();c.g.gain.value=c.vol;c.g.connect(gBGM)}n.connect(c.g);const t=Math.max(AC.currentTime+.04,c.t);n.start(t);c.t=t+b.duration;c.nodes.add(n);n.onended=()=>{n.disconnect();c.nodes.delete(n)}}}
+ if(!c.want&&!c.done&&c.q.length<3&&c.t-AC.currentTime<1.6){c.want=true;bw.postMessage({k:'pull',ch:c.ch,gen:c.gen})}}
+function bgmStop(c){c.play=false;c.ready=false;c.done=false;c.want=false;c.gen++;c.q=[];c.t=0;for(const n of c.nodes){try{n.stop()}catch(e){}n.disconnect()}c.nodes.clear();bw&&bw.postMessage({k:'close',ch:c.ch})}
+async function bgmOpen(c,name){const m=MAN[name];if(!m)return;const g=c.gen;try{if(m.t==='m'&&!sfSent){sfSent=asset('sf').then(u=>{memo.delete('sf');bw.postMessage({k:'sf',b:u})})}if(m.t==='m')await sfSent;const u=await asset(m.i);if(c.gen!==g)return;bw.postMessage({k:'open',ch:c.ch,gen:g,type:m.t==='m'?1:0,b:u,loop:c.loop});c.ready=true;c.done=false;bgmFeed(c)}catch(e){console.warn('BGM',name,e)}}
+function bgm(ch,c,a,v){const x=chan(ch);switch(c){
+ case 12:return x.play?1:0;
+ case 20:{const n=norm(str(a));bgmStop(x);if(!MAN[n])return 0;x.name=n;bgmOpen(x,n);return 1}
+ case 21:x.play=true;bgmFeed(x);return 1;case 22:{x.play=false;for(const n of x.nodes){try{n.stop()}catch(e){}}x.nodes.clear();x.t=0;return 1}
+ case 23:bgmStop(x);return 1;case 24:x.loop=a!==0;return 1;
+ case 26:x.vol=Math.max(0,Math.min(1,v));if(x.g)x.g.gain.value=x.vol;return 1;case 29:bgmStop(x);CH.delete(ch);return 1;
+ case 14:midiList.set(v|0,norm(str(a)));return 0;
+ case 5:{bgmStop(x);x.loop=!!(v&1);const n=midiList.get(a|0);if(n){x.play=true;bgmOpen(x,n)}return 0}
+ case 6:bgmStop(x);return 0;case 7:x.play=false;for(const n of x.nodes){try{n.stop()}catch(e){}}x.nodes.clear();x.t=0;return 0;case 8:x.play=true;bgmFeed(x);return 0;
+ case 10:{const q=Math.max(0,Math.min(127,127+(a|0)))/127;x.vol=q*q;if(x.g)x.g.gain.value=x.vol;return 0}}return 0}
+// ───────── 入力 ─────────
+const down=new Map();// vk -> Set(source)
+function setKey(vk,on,src){let s=down.get(vk);if(!s){s=new Set();down.set(vk,s)}const was=s.size>0;on?s.add(src):s.delete(src);const is=s.size>0;if(was!==is&&E&&running)E.postmsg(is?0x100:0x101,vk,0)}
+const KN={0x25:'←',0x26:'↑',0x27:'→',0x28:'↓',0x5a:'Z',0x58:'X',0x43:'C',0x56:'V',0x41:'A',0x53:'S',0x44:'D',0x46:'F',0x20:'SPACE',0x0d:'ENTER',0x1b:'ESC'};
+const CODE={ArrowLeft:0x25,ArrowUp:0x26,ArrowRight:0x27,ArrowDown:0x28,Space:0x20,Enter:0x0d,NumpadEnter:0x0d,Escape:0x1b,F1:0x70,F2:0x71,F3:0x72,Backspace:8,Tab:9,ShiftLeft:0x10,ShiftRight:0x10,ControlLeft:0x11,ControlRight:0x11};
+const code2vk=e=>CODE[e.code]||(/^Key[A-Z]$/.test(e.code)?e.code.charCodeAt(3):/^Digit\d$/.test(e.code)?e.code.charCodeAt(5):/^Numpad\d$/.test(e.code)?0x60+ +e.code[6]:0);
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!running||!$('#set').hidden)return;const v=code2vk(e);if(!v)return;e.preventDefault();if(!e.repeat)setKey(v,true,'k')},{passive:false});
+addEventListener('keyup',e=>{const v=code2vk(e);if(v)setKey(v,false,'k')});
+const relAll=()=>{for(const[v,s]of down)if(s.size){s.clear();if(E&&running)E.postmsg(0x101,v,0)}};
+addEventListener('blur',relAll);
+// ゲームパッド
+const ACT=[['左',[0x25]],['右',[0x27]],['上',[0x26]],['下',[0x28]],['ジャンプ・戻る (X)',[0x58]],['普通技Ⅰ 近距離 (C)',[0x43]],['普通技Ⅱ 遠距離・決定 (Z)',[0x5a]],['特殊技Ⅰ (V)',[0x56]],['キャラ切替・会話飛ばし (A)',[0x41]],['キャラ切替 (F)',[0x46]],['武器アイテム (S)',[0x53]],['変身 (D)',[0x44]],['必殺技１ (V+C)',[0x56,0x43]],['必殺技２ (C+Z)',[0x43,0x5a]],['必殺技３ (X+Z)',[0x58,0x5a]],['ポーズ・終了 (SPACE)',[0x20]]];
+const PDEF=[['b14','a0-'],['b15','a0+'],['b12','a1-'],['b13','a1+'],['b0'],['b2'],['b1'],['b3'],['b4'],['b5'],['b8'],['b11'],['b6'],['b7'],['b10'],['b9']];
+const padMap=()=>CFG.pad||PDEF;let capture=null,padSeen='';
+function padTok(g){const s=new Set();g.buttons.forEach((b,i)=>{if(b.pressed||b.value>.45)s.add('b'+i)});g.axes.forEach((v,i)=>{if(g.mapping!=='standard'&&i>=9){return}if(v<-.45)s.add('a'+i+'-');else if(v>.45)s.add('a'+i+'+')});
+ if(g.mapping!=='standard'&&g.axes.length>9){const h=g.axes[9];if(h>=-1.05&&h<=1.05){const d=Math.round((h+1)*3.5);if([7,0,1].includes(d))s.add('b12');if([1,2,3].includes(d))s.add('b15');if([3,4,5].includes(d))s.add('b13');if([5,6,7].includes(d))s.add('b14')}}return s}
+let padOn=new Map();
+function pollPad(){const L=navigator.getGamepads?navigator.getGamepads():[];const all=new Set();let any=null;for(const g of L)if(g&&g.connected){any=g;for(const t of padTok(g))all.add(t)}
+ if(any&&any.id!==padSeen){padSeen=any.id;B.classList.add('pad');toast('ゲームパッドを認識しました')}else if(!any&&padSeen){padSeen='';B.classList.remove('pad')}
+ if(capture){if(capture.armed){if(all.size){capture.done([...all][0]);capture=null}}else if(!all.size)capture.armed=true;return}
+ if(!any&&!padOn.size)return;const want=new Map();padMap().forEach((b,i)=>{if(b.some(t=>all.has(t)))for(const v of ACT[i][1])want.set(v,1)});
+ for(const v of padOn.keys())if(!want.has(v)){padOn.delete(v);setKey(v,false,'p')}for(const v of want.keys())if(!padOn.has(v)){padOn.set(v,1);setKey(v,true,'p')}
+ if(!running&&all.size&&!$('#go').hidden&&!$('#go').disabled){$('#go').click()}}
+addEventListener('gamepadconnected',pollPad);
+// タッチパネル
+const TB=[['z','Z','遠・決定',[0x5a]],['x','X','跳・戻る',[0x58]],['c','C','近距離',[0x43]],['v','V','特殊',[0x56]],['s','S','武器',[0x53]],['d','D','変身',[0x44]],['a','A','キャラ',[0x41]],['f','F','キャラ',[0x46]],['h1','必１','V+C',[0x56,0x43]],['h2','必２','C+Z',[0x43,0x5a]],['h3','必３','X+Z',[0x58,0x5a]],['sp','SPACE','ポーズ',[0x20]]];
+const tp=$('#tp'),dp=$('#dp');const TBE={};
+for(const[id,t,s,k]of TB){const e=document.createElement('div');e.className='tb t-'+id;e.dataset.id=id;e.innerHTML=`<b>${t}</b>${s?`<i>${s}</i>`:''}`;tp.appendChild(e);TBE[id]={e,k}}
+let rects=[];function measure(){rects=[];for(const id in TBE){const r=TBE[id].e.getBoundingClientRect();if(r.width)rects.push({id,x:r.left+r.width/2,y:r.top+r.height/2,r:Math.max(r.width,r.height)/2})}const r=dp.getBoundingClientRect();rects.dp={x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2}}
+const PT=new Map();const press=(id,on,src)=>{const b=TBE[id];b.k.forEach(v=>setKey(v,on,src+id));b.n=(b.n||0)+(on?1:-1);b.e.classList.toggle('on',b.n>0);if(on&&CFG.vib&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}};
+function dpad(t,x,y){const d=rects.dp,dx=(x-d.x)/d.r,dy=(y-d.y)/d.r,m=Math.hypot(dx,dy);let w=0;if(m>.18){const a=Math.atan2(dy,dx)*180/Math.PI;const A=Math.abs(a);if(A<62)w|=2;if(A>118)w|=1;if(a>32&&a<148)w|=8;if(a<-32&&a>-148)w|=4}if(w!==t.w){[0x25,0x27,0x26,0x28].forEach((v,i)=>{if((w^t.w)>>i&1)setKey(v,!!(w>>i&1),'d')});t.w=w;dp.dataset.w=w;}dp.style.setProperty('--x',Math.max(-1,Math.min(1,dx))*22+'%');dp.style.setProperty('--y',Math.max(-1,Math.min(1,dy))*22+'%')}
+const near=(x,y,k)=>{let b=null,q=k;for(const r of rects){const d=Math.hypot(x-r.x,y-r.y)/r.r;if(d<q){q=d;b=r.id}}return b};
+let editing=null;
+tp.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();initAudio();AC&&AC.state!=='running'&&AC.resume();measure();
+ if(editing){const el=e.target.closest('.tb,#dp');if(el){const r=el.getBoundingClientRect();editing.el={el,id:el.id==='dp'?'dp':el.dataset.id,dx:e.clientX-r.left-r.width/2,dy:e.clientY-r.top-r.height/2,p:e.pointerId}}return}
+ const d=rects.dp,m=Math.hypot(e.clientX-d.x,e.clientY-d.y)/d.r;const id=near(e.clientX,e.clientY,1.3);const t={w:0};if(m<1.35&&(!id||m<1))t.d=1;else if(id)t.b=id;else if(e.clientX<innerWidth*.4&&m<2)t.d=1;else return;try{tp.setPointerCapture(e.pointerId)}catch(x){}PT.set(e.pointerId,t);if(t.d)dpad(t,e.clientX,e.clientY);else press(t.b,true,'t'+e.pointerId)});
+tp.addEventListener('pointermove',e=>{if(editing){const q=editing.el;if(q&&q.p===e.pointerId){const p=place(q.id,(e.clientX-q.dx)/innerWidth,(e.clientY-q.dy)/B.clientHeight);CFG.pos[ori()]=CFG.pos[ori()]||{};CFG.pos[ori()][q.id]=p}return}
+ const t=PT.get(e.pointerId);if(!t)return;if(t.d)dpad(t,e.clientX,e.clientY);else{const id=near(e.clientX,e.clientY,1.15);if(id&&id!==t.b){press(t.b,false,'t'+e.pointerId);t.b=id;press(id,true,'t'+e.pointerId)}}});
+const pend_=e=>{if(editing){editing.el=null;return}const t=PT.get(e.pointerId);if(!t)return;PT.delete(e.pointerId);if(t.d){dpad(t,rects.dp.x,rects.dp.y);dp.style.setProperty('--x','0%');dp.style.setProperty('--y','0%')}else press(t.b,false,'t'+e.pointerId)};
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>tp.addEventListener(n,pend_));
+['touchstart','touchmove','touchend','gesturestart','dblclick','contextmenu'].forEach(n=>document.addEventListener(n,e=>{if(!(e.target.closest&&e.target.closest('#set,#ov,button')))e.preventDefault()},{passive:false}));
+const ori=()=>innerWidth>innerHeight?'l':'p';
+function place(id,x,y){const el=id==='dp'?dp:TBE[id].e;x=Math.max(.02,Math.min(.98,x));y=Math.max(.02,Math.min(.98,y));el.style.left=x*100+'%';el.style.top=y*100+'%';el.style.right=el.style.bottom='auto';el.style.margin='0';el.style.transform='translate(-50%,-50%)';return[x,y]}
+function layout(){for(const el of[dp,...Object.values(TBE).map(t=>t.e)])el.removeAttribute('style');const o=CFG.pos[ori()]||{};for(const id in o)if(id==='dp'||TBE[id])place(id,...o[id]);B.style.setProperty('--ad',(B.classList.contains('touch')?CFG.gap:0)+'px');B.style.setProperty('--k',CFG.size/100);B.style.setProperty('--al',CFG.alpha/100);B.classList.toggle('nocombo',!CFG.combo);B.classList.toggle('nosub',!CFG.sub);
+ const port=ori()==='p';const W=innerWidth,H=B.clientHeight;B.classList.toggle('port',port);const w=Math.min(W,(port?H*.5:H)*4/3),h=w*3/4;cv.style.width=w+'px';cv.style.height=h+'px';const r=Math.min(devicePixelRatio||1,3);let pw=Math.round(w*r),ph=Math.round(h*r);if(pw>1920){pw=1920;ph=1440}if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}if(gl&&!pend&&!GQ.length)G.present();measure()}
+addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,250));
+const touchUI=on=>B.classList.toggle('touch',on);
+if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1&&/iPad|iPhone|Android|Mobile/i.test(navigator.userAgent+(navigator.platform==='MacIntel'?'iPad':'')))touchUI(true);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!B.classList.contains('touch')){touchUI(true);layout()}},true);
+// ───────── WASMホスト関数 ─────────
+const H=[];const put32=(p,v)=>DV.setUint32(p,v,true);
+function decodeBmp(b,p,pitch,w,h){const v=new DataView(b.buffer,b.byteOffset),o=v.getUint32(10,true),bw=v.getInt32(18,true),H0=v.getInt32(22,true),bh=Math.abs(H0),bp=v.getUint16(28,true),s=(bw*bp/8+3)&~3;for(let y=0;y<Math.min(h,bh);y++){const sy=H0>0?bh-1-y:y;for(let x=0;x<Math.min(w,bw);x++){let q=o+sy*s+(bp===24?x*3:0);if(bp===8)q=54+b[o+sy*s+x]*4;const c=(0xff000000|b[q+2]<<16|b[q+1]<<8|b[q])>>>0;put32(p+y*pitch+x*4,c===0xff00b100?0:c)}}}
+function toRGBA(p,pitch,x,y,w,h,fmt){const o=new Uint8Array(w*h*4);let k=0;for(let j=0;j<h;j++){let q=p+(y+j)*pitch;if(fmt===21||fmt===22){q+=x*4;for(let i=0;i<w;i++,q+=4,k+=4){o[k]=U8[q+2];o[k+1]=U8[q+1];o[k+2]=U8[q];o[k+3]=fmt===22?255:U8[q+3]}}else{q+=x*2;for(let i=0;i<w;i++,q+=2,k+=4){const c=U8[q]|U8[q+1]<<8;if(fmt===23){o[k]=(c>>11)*255/31;o[k+1]=(c>>5&63)*255/63;o[k+2]=(c&31)*255/31;o[k+3]=255}else if(fmt===26){o[k]=(c>>8&15)*17;o[k+1]=(c>>4&15)*17;o[k+2]=(c&15)*17;o[k+3]=(c>>12)*17}else{o[k]=(c>>10&31)*255/31;o[k+1]=(c>>5&31)*255/31;o[k+2]=(c&31)*255/31;o[k+3]=c>>15?255:0}}}}return o}
+const imp={log(p,a,b,c){if(window.DEBUG)console.log(str(p),a,b,c)},trap(c,a){throw Error('TRAP '+c+' '+(a>>>0).toString(16))},
+yield(){if(noYield)return;if(E.asyncify_get_state()===2){E.asyncify_stop_rewind();return}mem();put32(AP,AP+8);put32(AP+4,AP+65536);E.asyncify_start_unwind(AP)},
+fopen(n,w,d){n=norm(str(n));let b=getf(n);if(w){if(d===2||d===5||((d===4||d===1)&&!b))b=new Uint8Array(0);if(!b)return-1;VF.set(n,b)}else if(!b)return-1;let i=H.findIndex(x=>!x);if(i<0)i=H.length;H[i]={n,b,w};return i},
+fsize:h=>H[h].b.length,fread(h,b,o,n){mem();const s=H[h].b.subarray(o,o+n);U8.set(s,b);return s.length},
+fwrite(h,b,o,n){mem();const f=H[h];if(f.n.startsWith('report'))return n;if(f.b.length<o+n||f.b===CORE.get(f.n)){const q=new Uint8Array(Math.max(f.b.length,o+n));q.set(f.b);f.b=q}f.b.set(U8.subarray(b,b+n),o);VF.set(f.n,f.b);markSave(f.n);return n},
+ftrunc(h,n){const f=H[h];const q=new Uint8Array(n);q.set(f.b.subarray(0,n));f.b=q;VF.set(f.n,q);markSave(f.n)},fclose(h){if(H[h]&&H[h].w)markSave(H[h].n);H[h]=null},
+exists(n){n=norm(str(n));if(VF.has(n))return VF.get(n)?1:2;if(CORE.has(n)||MAN[n])return 1;return DIRS.has(n)?2:0},mkdir(n){DIRS.add(norm(str(n)))},del(n){n=norm(str(n));VF.delete(n);markSave(n);return 1},
+key:v=>{const s=down.get(v);return s&&s.size?1:0},
+ltime(p){mem();const d=new Date();[d.getFullYear(),d.getMonth()+1,d.getDay(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds(),d.getMilliseconds()].forEach((x,i)=>DV.setUint16(p+i*2,x,true))},
+msgbox(t,c,y){relAll();const s=t?str(t):'';if(!t)return confirm('ゲームを終了しますか？')?1:2;y&=15;if(y===4)return confirm(s)?6:7;if(y===1)return confirm(s)?1:2;if(y===3)return confirm(s)?6:2;alert(s);return 1},
+mb2wc(s,n,d,dn){const x=n<0?str(s)+'\0':str(s,n);mem();if(dn)for(let i=0;i<x.length&&i<dn;i++)DV.setUint16(d+i*2,x.charCodeAt(i),true);return x.length},
+wc2mb(s,n,d,dn){mem();const r=[];for(let i=0;n<0||i<n;i++){const c=DV.getUint16(s+i*2,true);r.push(...(te.get(String.fromCharCode(c))||[63]));if(n<0&&!c)break}if(dn)U8.set(r.slice(0,dn),d);return r.length},
+texnew(w,h,rt){const id=tid++,T={id,w,h,t:mkTex(w,h)};TEX.set(id,T);return id},texdel(id){Q('texdel',id)},
+texup(id,b,pitch,x,y,w,h,f){mem();Q('texup',id,toRGBA(b,pitch,x,y,w,h,f),x,y,w,h)},
+texrd(id,b,pitch,w,h){drain();const T=id?TEX.get(id):bb;if(!T)return;if(!T.fb)mkFB(T);const o=new Uint8Array(w*h*4);gl.bindFramebuffer(36160,T.fb);gl.readPixels(0,0,w,h,6408,5121,o);gl.bindFramebuffer(36160,curRT.fb);mem();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=(y*w+x)*4;put32(b+y*pitch+x*4,(o[q+3]<<24|o[q]<<16|o[q+1]<<8|o[q+2])>>>0)}},
+texfile(n,w,h,k,o){const f=norm(str(n)),m=MAN[f];if(!m)return-1;mem();const W=(w|0)>0?w:m.w,Hh=(h|0)>0?h:m.h,id=tid++,T={id,w:W,h:Hh,t:mkTex(W,Hh),name:f};TEX.set(id,T);put32(o,W);put32(o+4,Hh);put32(o+8,m.w);put32(o+12,m.h);loadImg(m.i,T);return id},
+texfilebits(id,p,pitch,w,h){const T=TEX.get(id),b=CORE.get(T.name);if(b)decodeBmp(b,p,pitch,w,h);else{console.warn('lock',T.name);imp.texrd(id,p,pitch,w,h)}},
+bmpinfo(n,o){const f=norm(str(n)),m=MAN[f];if(!m)return 0;mem();put32(o,m.w);put32(o+4,m.h);put32(o+8,m.b);const c=CORE.get(f);if(m.b===8&&c)U8.set(c.subarray(54,1078),o+12);return 1},
+setrt(i,w,h){Q('setrt',i,w,h)},clear(c,x,y,w,h){Q('clear',c,x,y,w,h)},
+draw(v,n,t,a,b,c,d,e){mem();if(pend||GQ.length)GQ.push(['draw',[U8.slice(v,v+n*FMT),n,t,a,b,c,d,e]]);else G.draw(U8.subarray(v,v+n*FMT),n,t,a,b,c,d,e)},
+present(){Q('present')},textw:(s,n,h)=>Math.round(n*h/2),
+text(s,n,h,w,f,it,o){const t=str(s,n);if(!t)return 0;const r=textImg(t,h,w);mem();put32(o,r.w);put32(o+4,r.h);put32(o+8,r.a);return r.id},
+sndload(){return 0},sndfmt(n,o){const f=norm(str(n)),m=MAN[f];if(!m||m.t!=='w')return-1;mem();put32(o,m.c);put32(o+4,m.r);put32(o+8,m.b);let k=srcIx.get(f);if(k===undefined){k=srcs.length;srcs.push(m);srcIx.set(f,k)}return k},
+sndbuf(k){const m=srcs[k],id=sid++;SE.set(id,{i:m.i,r:m.r,al:m.c*m.b/8,dur:m.n/m.r,on:false,loop:false,vol:1,db:0,pan:0,rate:1,off:0,end:0,tk:0,node:null});return id},
+sndcmd,bgm(ch,c,a,v){return bgm(ch,c,a,v)|0},sin:Math.sin,cos:Math.cos,atan2:Math.atan2,log2:Math.log2,exp2:x=>2**x};
+const DIRS=new Set(['data','data\\stg4','data\\database','data\\plt4','bmp','bgm','wave','default','user_data']);
+// ───────── メインループ (60fps固定・遅延時は追いつき) ─────────
+const STEP=1000/60;let last=0,acc=0,fpsN=0,fpsT=0,busyT=0,paused=false;
+function tick(){let r;if(SUS){if(E.pump2){noYield=true;E.pump2();noYield=false}E.asyncify_start_rewind(AP);SUS=false}r=E.frame();if(E.asyncify_get_state()===1){E.asyncify_stop_unwind();SUS=true;return 1}return r}
+function loop(t){requestAnimationFrame(loop);pollPad();if(!running||paused)return void(last=t);let dt=t-last;last=t;if(dt>250)dt=STEP;
+ if(pend||GQ.length){busyT+=dt;if(busyT>350)$('#busy').hidden=false;return}if(busyT){busyT=0;$('#busy').hidden=true}
+ if(Math.abs(dt-STEP)<2.5&&acc<STEP*.5){acc=0;dt=STEP;acc+=dt}else acc+=dt;let n=0;
+ try{while(acc>=STEP-.01&&n<3){acc-=STEP;n++;fpsN++;if(tick()===0){fin();return}if(pend)break}}catch(e){crash(e);return}
+ if(acc>STEP*3)acc=0;if(CFG.fps&&t-fpsT>1000){$('#fps').textContent=Math.round(fpsN*1000/(t-fpsT))+' FPS';fpsN=0;fpsT=t}}
+function fin(){running=false;ended=true;for(const c of CH.values())bgmStop(c);for(const s of SE.values())sStop(s);flushSave();show('お疲れさまでした','もう一度遊ぶ',()=>location.reload())}
+function crash(e){console.error(e);running=false;flushSave();for(const c of CH.values())bgmStop(c);show('エラーで停止しました\n'+e.message,'再起動する',()=>location.reload())}
+function show(m,b,f){$('#ov').hidden=false;$('#msg').textContent=m;$('#bar').hidden=true;const g=$('#go');g.hidden=false;g.disabled=false;g.textContent=b;g.onclick=f}
+let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){relAll();flushSave();paused=true;AC&&AC.suspend()}else{paused=!$('#set').hidden;AC&&!paused&&AC.resume()}});
+addEventListener('pagehide',flushSave);
+// ───────── 設定画面 ─────────
+const setEl=$('#set');
+function openSet(){paused=true;relAll();AC&&AC.suspend();setEl.hidden=false;drawPadCfg()}
+function closeSet(){setEl.hidden=true;capture=null;paused=false;last=performance.now();AC&&running&&AC.resume();saveCfg();layout()}
+$('#gear').onclick=()=>setEl.hidden?openSet():closeSet();$('#close').onclick=closeSet;
+for(const e of setEl.querySelectorAll('[data-c]')){const k=e.dataset.c;if(e.type==='checkbox')e.checked=!!CFG[k];else e.value=CFG[k];const f=()=>{CFG[k]=e.type==='checkbox'?+e.checked:+e.value;if(e.nextElementSibling&&e.nextElementSibling.tagName==='OUTPUT')e.nextElementSibling.value=e.value;setVol();$('#fps').hidden=!CFG.fps;layout();saveCfg()};e.oninput=f;f()}
+const TN=t=>t[0]==='b'?({b0:'A/×',b1:'B/○',b2:'X/□',b3:'Y/△',b4:'L1',b5:'R1',b6:'L2',b7:'R2',b8:'SELECT',b9:'START',b10:'L3',b11:'R3',b12:'十字↑',b13:'十字↓',b14:'十字←',b15:'十字→'}[t]||t):`軸${t.slice(1)}`;
+function drawPadCfg(){const d=$('#padcfg');d.innerHTML='';padMap().forEach((b,i)=>{const r=document.createElement('button');r.className='pc';const n=document.createElement('span');n.textContent=ACT[i][0];const v=document.createElement('em');v.textContent=b.map(TN).join(' , ')||'なし';r.append(n,v);r.onclick=()=>{v.textContent='押してください…';capture={armed:false,done:t=>{const m=padMap().map(x=>x.slice());m.forEach((x,j)=>{const q=x.indexOf(t);if(q>=0)x.splice(q,1)});m[i]=[t];CFG.pad=m;saveCfg();drawPadCfg()}}};d.append(r)})}
+$('#padreset').onclick=()=>{CFG.pad=null;saveCfg();drawPadCfg()};
+$('#posreset').onclick=()=>{CFG.pos={};saveCfg();layout();toast('ボタン配置を初期化しました')};
+$('#posedit').onclick=()=>{setEl.hidden=true;editing={};touchUI(true);B.classList.add('edit');paused=true};
+$('#editok').onclick=()=>{editing=null;B.classList.remove('edit');saveCfg();openSet()};
+$('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}}catch(e){toast('この端末では「ホーム画面に追加」すると全画面で遊べます')}};
+$('#exp').onclick=()=>{const o={};for(const[k,v]of VF)if(v&&k.startsWith('user_data')){let s='';for(const c of v)s+=String.fromCharCode(c);o[k]=btoa(s)}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({yaiba:1,f:o})],{type:'application/json'}));a.download='yaiba_save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$('#impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.yaiba)throw 0;if(!confirm('現在のセーブデータを上書きして読み込みますか？'))return;for(const k in j.f)if(k.startsWith('user_data')){VF.set(k,Uint8Array.from(atob(j.f[k]),c=>c.charCodeAt(0)));dirty.add(k)}flushSave();setTimeout(()=>location.reload(),500)}catch(x){toast('セーブデータとして読み込めませんでした')}};
+$('#reset').onclick=()=>{if(confirm('タイトル画面に戻りますか？（セーブしていない進行は失われます）')){flushSave();setTimeout(()=>location.reload(),200)}};
+// ───────── 起動 ─────────
+let AUDIOW;
+async function boot(){layout();if(FILE){show('このファイルはWeb公開用です。\nGitHub Pages などに置いて、そのアドレスを開いてください。','再読み込み',()=>location.reload());return}const bar=$('#bar i');const msg=$('#msg');requestAnimationFrame(loop);
+ try{const[raw]=await Promise.all([asset('core',(n,t)=>{bar.style.width=(t?n/t*90:50)+'%'}),dbOpen()]);memo.delete('core');const u=await inflate(raw);bar.style.width='94%';const v=new DataView(u.buffer),jl=v.getUint32(0,true),J=JSON.parse(new TextDecoder().decode(u.subarray(4,4+jl)));let o=4+jl;const S={};for(const[n,l]of J.files){S[n]=u.subarray(o,o+l);o+=l}MAN=J.man;for(const n in S)if(n[0]!=='#')CORE.set(n,S[n]);AUDIOW=S['#audio'].slice();
+  initGL();const inst=await WebAssembly.instantiate(S['#game'],{e:imp});E=inst.instance.exports;M=E.memory;U8=new Uint8Array(M.buffer);DV=new DataView(M.buffer);for(const[n,a]of J.sec)U8.set(S[n],a);E.init();mem();AP=E.hmalloc(65544);bar.style.width='100%';
+  const q=new URLSearchParams(location.search).get('stage');if(q&&q.length<200){const b=[...('game.exe data\\stg4\\'+q)].flatMap(c=>te.get(c)||[63]);U8.set([...b,0],E.cmdline())}
+  $('#bar').hidden=true;msg.textContent='';const g=$('#go');g.hidden=false;g.disabled=false;g.focus();g.onclick=()=>{g.disabled=true;initAudio();bgmInit();$('#ov').hidden=true;$('#gear').hidden=false;setTimeout(()=>{try{E.boot();mem();E.postmsg(0x1c,1,0);running=true;last=performance.now();prefetchSE()}catch(e){crash(e)}},30)}}
+ catch(e){console.error(e);show('起動できませんでした\n'+e.message,'再読み込み',()=>location.reload())}}
+// 効果音は遊んでいる裏で少しずつ先読み
+async function prefetchSE(){const c=navigator.connection;if(c&&c.saveData)return;const ids=[...new Set(srcs.map(m=>m.i))].filter(i=>true);const by=new Map(srcs.map(m=>[m.i,m.z||0]));ids.sort((a,b)=>TOC[a][0]-TOC[b][0]||TOC[a][1]-TOC[b][1]);const w=async()=>{while(ids.length){const i=ids.shift();if(pend)await new Promise(r=>setTimeout(r,300));try{await asset(i)}catch(e){}if(FILE)await new Promise(r=>setTimeout(r,60))}};w();w()}
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.__dbg={get E(){return E},setKey,TEX,SE,CH,tick,get pend(){return pend},get st(){return{running,SUS,paused}},pause(v){paused=v},pcm};
+boot()})();
+</script></body></html>
